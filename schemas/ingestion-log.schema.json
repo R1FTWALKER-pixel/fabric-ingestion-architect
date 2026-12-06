@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fabric ingestion_log event",
+  "type": "object",
+  "required": [
+    "log_id",
+    "run_id",
+    "pipeline_name",
+    "status",
+    "event_timestamp"
+  ],
+  "properties": {
+    "log_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "parent_run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pipeline_name": {
+      "type": "string"
+    },
+    "activity_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lookup_id": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Legacy source-local ID; not globally unique."
+    },
+    "source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_table": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dependency_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dependency_level": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "STARTED",
+        "SUCCESS",
+        "FAILED",
+        "RETRY",
+        "SKIPPED",
+        "RECONCILED"
+      ]
+    },
+    "rows_read": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "rows_written": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "rows_inserted": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "rows_updated": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "rows_deleted": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "rows_rejected": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "rows_deduplicated": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "event_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "lookup_key": {
+      "type": "string"
+    },
+    "activity_run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "retry_of_run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "manifest_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "config_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_connection_alias": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sink_connection_alias": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "watermark_start": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "watermark_end": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "partition_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "partition_start": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "partition_end": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checkpoint_before": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checkpoint_after": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target_commit_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "retry_attempt": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "error_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "error_message": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

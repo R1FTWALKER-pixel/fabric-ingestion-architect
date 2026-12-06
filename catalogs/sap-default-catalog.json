@@ -1,0 +1,878 @@
+{
+  "catalog_version": "1.2",
+  "purpose": "Public SAP table patterns to suggest configuration defaults; verify for source release, client and extraction object. Additional entries cover standard tables in the user's sample; public suggestions remain unapplied until reviewed.",
+  "tables": {
+    "BKPF": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "BUKRS",
+        "BELNR",
+        "GJAHR"
+      ],
+      "primary_date_candidate": "BUDAT",
+      "creation_date_candidate": "CPUDT",
+      "update_date_candidates": [
+        "AEDAT",
+        "UPDDT"
+      ],
+      "warning": "CPUDT is entry date, not last-modified date. Confirm AEDAT/UPDDT semantics for the source process."
+    },
+    "BSEG": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "BUKRS",
+        "BELNR",
+        "GJAHR",
+        "BUZEI"
+      ],
+      "parents": [
+        {
+          "table": "BKPF",
+          "parent_columns": [
+            "MANDT",
+            "BUKRS",
+            "BELNR",
+            "GJAHR"
+          ],
+          "child_columns": [
+            "MANDT",
+            "BUKRS",
+            "BELNR",
+            "GJAHR"
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "MARA": {
+      "business_type": "Master",
+      "key_columns": [
+        "MANDT",
+        "MATNR"
+      ],
+      "creation_date_candidate": "ERSDA",
+      "update_date_candidates": [
+        "LAEDA"
+      ],
+      "warning": "LAEDA is date-granularity; validate change-capture completeness and deletions."
+    },
+    "MAKT": {
+      "business_type": "Text",
+      "key_columns": [
+        "MANDT",
+        "MATNR",
+        "SPRAS"
+      ],
+      "parents": [
+        {
+          "table": "MARA",
+          "parent_columns": [
+            "MANDT",
+            "MATNR"
+          ],
+          "child_columns": [
+            "MANDT",
+            "MATNR"
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "MARM": {
+      "business_type": "Master",
+      "key_columns": [
+        "MANDT",
+        "MATNR",
+        "MEINH"
+      ],
+      "parents": [
+        {
+          "table": "MARA",
+          "parent_columns": [
+            "MANDT",
+            "MATNR"
+          ],
+          "child_columns": [
+            "MANDT",
+            "MATNR"
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "MARC": {
+      "business_type": "Master",
+      "key_columns": [
+        "MANDT",
+        "MATNR",
+        "WERKS"
+      ],
+      "parents": [
+        {
+          "table": "MARA",
+          "parent_columns": [
+            "MANDT",
+            "MATNR"
+          ],
+          "child_columns": [
+            "MANDT",
+            "MATNR"
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "KNA1": {
+      "business_type": "Master",
+      "key_columns": [
+        "MANDT",
+        "KUNNR"
+      ],
+      "creation_date_candidate": "ERDAT",
+      "warning": "UPDAT is documented as a date on which changes were confirmed in KNA1; verify whether it is suitable for delta extraction."
+    },
+    "KNB1": {
+      "business_type": "Master",
+      "key_columns": [
+        "MANDT",
+        "KUNNR",
+        "BUKRS"
+      ],
+      "parents": [
+        {
+          "table": "KNA1",
+          "parent_columns": [
+            "MANDT",
+            "KUNNR"
+          ],
+          "child_columns": [
+            "MANDT",
+            "KUNNR"
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "KNVV": {
+      "business_type": "Master",
+      "key_columns": [
+        "MANDT",
+        "KUNNR",
+        "VKORG",
+        "VTWEG",
+        "SPART"
+      ],
+      "parents": [
+        {
+          "table": "KNA1",
+          "parent_columns": [
+            "MANDT",
+            "KUNNR"
+          ],
+          "child_columns": [
+            "MANDT",
+            "KUNNR"
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "VBAK": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "VBELN"
+      ],
+      "date_candidates": {
+        "creation": "ERDAT",
+        "update": "AEDAT"
+      }
+    },
+    "VBAP": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "VBELN",
+        "POSNR"
+      ],
+      "date_candidates": {
+        "creation": "ERDAT",
+        "update": "AEDAT"
+      },
+      "parents": [
+        {
+          "table": "VBAK",
+          "parent_columns": [
+            "MANDT",
+            "VBELN"
+          ],
+          "child_columns": [
+            "MANDT",
+            "VBELN"
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "VBPA": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "VBELN",
+        "POSNR",
+        "PARVW"
+      ],
+      "warning": "VBELN is an SD document reference. Parent may be VBAK, LIKP, VBRK or another SD document depending on document scope; do not hard-code VBRK without a source filter."
+    },
+    "VBRK": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "VBELN"
+      ],
+      "date_candidates": {
+        "creation": "ERDAT",
+        "update": "AEDAT"
+      }
+    },
+    "VBRP": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "VBELN",
+        "POSNR"
+      ],
+      "parents": [
+        {
+          "table": "VBRK",
+          "parent_columns": [
+            "MANDT",
+            "VBELN"
+          ],
+          "child_columns": [
+            "MANDT",
+            "VBELN"
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "LIKP": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "VBELN"
+      ]
+    },
+    "LIPS": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "VBELN",
+        "POSNR"
+      ],
+      "parents": [
+        {
+          "table": "LIKP",
+          "parent_columns": [
+            "MANDT",
+            "VBELN"
+          ],
+          "child_columns": [
+            "MANDT",
+            "VBELN"
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "PRCD_ELEMENTS": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "CLIENT",
+        "KNUMV",
+        "KPOSN",
+        "STUNR",
+        "ZAEHK"
+      ],
+      "warning": "CLIENT is the client key in common S/4HANA PRCD_ELEMENTS definitions; verify the actual field exposed by the selected extraction view. KDATU is a pricing date/time field, not a generic last-modified timestamp. KNUMV can relate to different SD/purchasing documents; resolve the applicable header object and client field from DDIC/CDS metadata."
+    },
+    "PROJ": {
+      "business_type": "Master",
+      "key_columns": [
+        "MANDT",
+        "PSPNR"
+      ]
+    },
+    "PRPS": {
+      "business_type": "Master",
+      "key_columns": [
+        "MANDT",
+        "PSPNR"
+      ],
+      "parents": [
+        {
+          "table": "PROJ",
+          "parent_columns": [
+            "MANDT",
+            "PSPNR"
+          ],
+          "child_columns": [
+            "MANDT",
+            "PSPNR"
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "MCHA": {
+      "business_type": "Master",
+      "key_columns": [
+        "MANDT",
+        "MATNR",
+        "WERKS",
+        "CHARG"
+      ],
+      "parents": [
+        {
+          "table": "MARA",
+          "parent_columns": [
+            "MANDT",
+            "MATNR"
+          ],
+          "child_columns": [
+            "MANDT",
+            "MATNR"
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "MCHB": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "MATNR",
+        "WERKS",
+        "LGORT",
+        "CHARG"
+      ],
+      "parents": [
+        {
+          "table": "MCHA",
+          "parent_columns": [
+            "MANDT",
+            "MATNR",
+            "WERKS",
+            "CHARG"
+          ],
+          "child_columns": [
+            "MANDT",
+            "MATNR",
+            "WERKS",
+            "CHARG"
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "EKKO": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "EBELN"
+      ]
+    },
+    "EKPO": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "EBELN",
+        "EBELP"
+      ],
+      "parents": [
+        {
+          "table": "EKKO",
+          "parent_columns": [
+            "MANDT",
+            "EBELN"
+          ],
+          "child_columns": [
+            "MANDT",
+            "EBELN"
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "T005T": {
+      "business_type": "Text",
+      "key_columns": [
+        "MANDT",
+        "SPRAS",
+        "LAND1"
+      ],
+      "parents": [
+        {
+          "table": "T005",
+          "parent_columns": [
+            "MANDT",
+            "LAND1"
+          ],
+          "child_columns": [
+            "MANDT",
+            "LAND1"
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "T005U": {
+      "business_type": "Text",
+      "key_columns": [
+        "MANDT",
+        "SPRAS",
+        "LAND1",
+        "BLAND"
+      ],
+      "parents": [
+        {
+          "table": "T005",
+          "parent_columns": [
+            "MANDT",
+            "LAND1"
+          ],
+          "child_columns": [
+            "MANDT",
+            "LAND1"
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "T023T": {
+      "business_type": "Text",
+      "key_columns": [
+        "MANDT",
+        "SPRAS",
+        "MATKL"
+      ],
+      "parents": [
+        {
+          "table": "T023",
+          "parent_columns": [
+            "MANDT",
+            "MATKL"
+          ],
+          "child_columns": [
+            "MANDT",
+            "MATKL"
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "T134T": {
+      "business_type": "Text",
+      "key_columns": [
+        "MANDT",
+        "SPRAS",
+        "MTART"
+      ],
+      "parents": [
+        {
+          "table": "T134",
+          "parent_columns": [
+            "MANDT",
+            "MTART"
+          ],
+          "child_columns": [
+            "MANDT",
+            "MTART"
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "TVTWT": {
+      "business_type": "Text",
+      "key_columns": [
+        "MANDT",
+        "SPRAS",
+        "VTWEG"
+      ],
+      "parents": [
+        {
+          "table": "TVTW",
+          "parent_columns": [
+            "MANDT",
+            "VTWEG"
+          ],
+          "child_columns": [
+            "MANDT",
+            "VTWEG"
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "TVKOT": {
+      "business_type": "Text",
+      "key_columns": [
+        "MANDT",
+        "SPRAS",
+        "VKORG"
+      ],
+      "parents": [
+        {
+          "table": "TVKO",
+          "parent_columns": [
+            "MANDT",
+            "VKORG"
+          ],
+          "child_columns": [
+            "MANDT",
+            "VKORG"
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "TSPAT": {
+      "business_type": "Text",
+      "key_columns": [
+        "MANDT",
+        "SPRAS",
+        "SPART"
+      ],
+      "parents": [
+        {
+          "table": "TSPA",
+          "parent_columns": [
+            "MANDT",
+            "SPART"
+          ],
+          "child_columns": [
+            "MANDT",
+            "SPART"
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "TVGRT": {
+      "business_type": "Text",
+      "key_columns": [
+        "MANDT",
+        "SPRAS",
+        "VKGRP"
+      ],
+      "parents": [
+        {
+          "table": "TVGR",
+          "parent_columns": [
+            "MANDT",
+            "VKGRP"
+          ],
+          "child_columns": [
+            "MANDT",
+            "VKGRP"
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "TVKBT": {
+      "business_type": "Text",
+      "key_columns": [
+        "MANDT",
+        "SPRAS",
+        "VKBUR"
+      ],
+      "parents": [
+        {
+          "table": "TVKB",
+          "parent_columns": [
+            "MANDT",
+            "VKBUR"
+          ],
+          "child_columns": [
+            "MANDT",
+            "VKBUR"
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "T179T": {
+      "business_type": "Text",
+      "key_columns": [
+        "MANDT",
+        "SPRAS",
+        "PRODH"
+      ],
+      "parents": [
+        {
+          "table": "T179",
+          "parent_columns": [
+            "MANDT",
+            "PRODH"
+          ],
+          "child_columns": [
+            "MANDT",
+            "PRODH"
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "TVV1T": {
+      "business_type": "Text",
+      "key_columns": [
+        "MANDT",
+        "SPRAS",
+        "KVGR1"
+      ],
+      "parents": [
+        {
+          "table": "TVV1",
+          "parent_columns": [
+            "MANDT",
+            "KVGR1"
+          ],
+          "child_columns": [
+            "MANDT",
+            "KVGR1"
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "TWEWT": {
+      "business_type": "Text",
+      "key_columns": [
+        "MANDT",
+        "SPRAS",
+        "EXTWG"
+      ],
+      "parents": [
+        {
+          "table": "TWEW",
+          "parent_columns": [
+            "MANDT",
+            "EXTWG"
+          ],
+          "child_columns": [
+            "MANDT",
+            "EXTWG"
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "TVKTT": {
+      "business_type": "Text",
+      "key_columns": [
+        "MANDT",
+        "SPRAS",
+        "KTGRD"
+      ],
+      "parents": [
+        {
+          "table": "TVKT",
+          "parent_columns": [
+            "MANDT",
+            "KTGRD"
+          ],
+          "child_columns": [
+            "MANDT",
+            "KTGRD"
+          ],
+          "confidence": "medium"
+        }
+      ],
+      "warning": "Language-dependent text table. Include client and language; confirm the TVKT parent and source release."
+    },
+    "T171T": {
+      "business_type": "Text",
+      "key_columns": [
+        "MANDT",
+        "SPRAS",
+        "BZIRK"
+      ],
+      "parents": [
+        {
+          "table": "T171",
+          "parent_columns": [
+            "MANDT",
+            "BZIRK"
+          ],
+          "child_columns": [
+            "MANDT",
+            "BZIRK"
+          ],
+          "confidence": "medium"
+        }
+      ],
+      "warning": "Language-dependent sales-district text table; preserve language and client in the key."
+    },
+    "VTTK": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "TKNUM"
+      ],
+      "creation_date_candidate": "ERDAT",
+      "update_date_candidates": [
+        "AEDAT"
+      ],
+      "warning": "ERDAT is record creation date; verify AEDAT/AEZET or source CDC for subsequent changes."
+    },
+    "VTFA": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "TKNUM",
+        "VBELV",
+        "POSNV",
+        "VBTYP_V",
+        "VBELN",
+        "POSNN",
+        "VBTYP_N"
+      ],
+      "parents": [
+        {
+          "table": "VTTK",
+          "parent_columns": [
+            "MANDT",
+            "TKNUM"
+          ],
+          "child_columns": [
+            "MANDT",
+            "TKNUM"
+          ],
+          "confidence": "medium"
+        }
+      ],
+      "warning": "Shipment document-flow mapping. May be full-extracted independently; parent-first sequencing is needed only when user chooses shipment-key scoping."
+    },
+    "VFKK": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "FKNUM"
+      ],
+      "creation_date_candidate": "ERDAT",
+      "update_date_candidates": [
+        "AEDAT"
+      ],
+      "warning": "Shipment-cost header; potential parent for VFKP if the VFKK object is available."
+    },
+    "VFKP": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "FKNUM",
+        "FKPOS"
+      ],
+      "parents": [
+        {
+          "table": "VFKK",
+          "parent_columns": [
+            "MANDT",
+            "FKNUM"
+          ],
+          "child_columns": [
+            "MANDT",
+            "FKNUM"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "warning": "Shipment-cost item. Confirm whether VFKK is in scope and whether parent-scoped extraction is required."
+    },
+    "MATDOC": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "KEY1",
+        "KEY2",
+        "KEY3",
+        "KEY4",
+        "KEY5",
+        "KEY6"
+      ],
+      "primary_date_candidate": "BUDAT",
+      "warning": "S/4HANA material document table; common DDIC key includes MANDT plus split RAW key fields KEY1-KEY6. Validate the exact source table/view before using this key."
+    },
+    "TCURR": {
+      "business_type": "Master",
+      "key_columns": [
+        "MANDT",
+        "KURST",
+        "FCURR",
+        "TCURR",
+        "GDATU"
+      ],
+      "primary_date_candidate": "GDATU",
+      "warning": "GDATU is the effective-from date encoded using SAP date conversion semantics; decode/compare correctly. Full load can be a reasonable default for a small reference table, but changes and currency-rate history need a refresh policy."
+    },
+    "VBFA": {
+      "business_type": "Transactional",
+      "key_columns": [
+        "MANDT",
+        "VBELV",
+        "POSNV",
+        "VBELN",
+        "POSNN",
+        "VBTYP_V",
+        "VBTYP_N"
+      ],
+      "creation_date_candidate": "ERDAT",
+      "warning": "Document-flow table. Validate the precise DDIC key for your release and include document categories. ERDAT is creation time/date of the flow record, not necessarily a general update timestamp."
+    }
+  },
+  "field_semantics": {
+    "ERDAT": "CREATION_DATE",
+    "ERSDA": "CREATION_DATE",
+    "AEDAT": "LAST_CHANGE_DATE_CANDIDATE",
+    "LAEDA": "LAST_CHANGE_DATE_CANDIDATE",
+    "UPDDT": "LAST_UPDATE_DATE_CANDIDATE",
+    "UPDAT": "CHANGE_CONFIRMATION_DATE_REVIEW",
+    "CPUDT": "DOCUMENT_ENTRY_DATE_NOT_GENERIC_UPDATE",
+    "CPUTM": "DOCUMENT_ENTRY_TIME",
+    "KDATU": "PRICING_DATE_OR_TIMESTAMP_NOT_GENERIC_UPDATE",
+    "CALDAY": "BUSINESS_DATE",
+    "PSTNG_DATE": "POSTING_DATE",
+    "BUDAT": "POSTING_DATE",
+    "FISCPER": "FISCAL_PERIOD",
+    "REQTSN": "BW_REQUEST_TECHNICAL_IDENTIFIER",
+    "DATAPAKID": "BW_PACKAGE_TECHNICAL_IDENTIFIER",
+    "RECORD": "BW_RECORD_TECHNICAL_IDENTIFIER",
+    "ERZET": "CREATION_TIME",
+    "AEZET": "LAST_CHANGE_TIME_CANDIDATE"
+  },
+  "bw_patterns": {
+    "adso_generated_tables": {
+      "suffix_1": "inbound table (when confirmed from BW metadata)",
+      "suffix_2": "active data table (when confirmed from BW metadata)",
+      "suffix_3": "change log table (when configured/available and confirmed from BW metadata)",
+      "warning": "Never infer ADSO role only from a table-name suffix. Confirm the ADSO technical name, object type, modeling properties and actual table mapping."
+    },
+    "technical_fields": {
+      "REQTSN": "request identifier",
+      "DATAPAKID": "data package identifier",
+      "RECORD": "record number",
+      "RECORDMODE": "BW record mode; interpret using ADSO delta semantics, not as a normal business column."
+    },
+    "families": {
+      "/BI0/T": "BW text table pattern",
+      "/BI0/H": "BW hierarchy table pattern",
+      "/BI0/P": "BW master-data attribute table pattern",
+      "/BIC/A": "customer-generated ADSO table pattern"
+    },
+    "warning": "BW physical table families and keys vary by object/model/release. Use BW metadata and field list. These custom /BIC/ and /B1H/ objects from a user's environment must not be copied into the public catalogue. CALDAY/PSTNG_DATE/FISCPER are business dates/periods unless source semantics prove otherwise; UPD_DATE must be validated in the BW model. For tables containing REQTSN/DATAPAKID/RECORD, verify if the source is inbound or change-log; only then treat them as request/package/record technical fields. Inspect RECORDMODE and activation status. UPD_DATE is not a universal SAP BW watermark."
+  }
+}

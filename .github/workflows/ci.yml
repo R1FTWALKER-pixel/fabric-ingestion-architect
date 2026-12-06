@@ -1,0 +1,20 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/validate_manifest.py config/manifest.example.json
+      - run: python scripts/generate_plan.py config/manifest.example.json --output build/plan.json --artifacts-dir build/artifacts
+      - run: python scripts/generate_enrich_notebook.py config/manifest.example.json --table MARA --output build/NB_BRONZE_TO_ENRICH_MARA.py
+      - run: python -m py_compile build/NB_BRONZE_TO_ENRICH_MARA.py
+      - run: python -m pip install pytest
+      - run: python -m pytest

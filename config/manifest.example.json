@@ -1,0 +1,267 @@
+{
+  "schema_version": "0.4",
+  "project": {
+    "name": "sap-demo-ingestion",
+    "environment": "DEV"
+  },
+  "fabric": {
+    "workspace": "<WORKSPACE>",
+    "workspace_id": null,
+    "bronze_lakehouse": "<BRONZE>",
+    "enrich_lakehouse": "<ENRICH>",
+    "control_lakehouse": "<CONTROL>",
+    "schema_enabled": true,
+    "bronze_mode": "LAKEHOUSE_TABLES",
+    "cross_workspace_runtime_validated": false
+  },
+  "connections": {
+    "sap_hana_source": {
+      "display_name": "<CONFIRM_HANA_CONNECTION>",
+      "connection_id": null,
+      "approved": false
+    }
+  },
+  "tables": [
+    {
+      "lookup_id": 1,
+      "source": "SAP",
+      "source_system": "SAP",
+      "source_type": "SAP_HANA_DATABASE",
+      "source_schema": "DEMO",
+      "source_table": "MARA",
+      "table_type": "Master",
+      "load_type": "DELTA",
+      "dependency_type": "INDEPENDENT",
+      "dependency_level": 0,
+      "parent_lookup_ids": [],
+      "key_column": "MANDT,MATNR",
+      "key_columns": [
+        "MANDT",
+        "MATNR"
+      ],
+      "delta_column_1": "ERSDA",
+      "delta_column_2": "LAEDA",
+      "primary_date_column": null,
+      "update_date_column": "LAEDA",
+      "master_table_name": null,
+      "master_column": null,
+      "dependent_delta_column": null,
+      "dependencies_json": [],
+      "scope_mode": "ALL_CHILD_ROWS",
+      "sink_table": "MARA",
+      "bronze_table": "dbo.MARA_BRONZE",
+      "enrich_table": "dbo.MARA_ENRICH",
+      "enrich_columns": [
+        "MANDT",
+        "MATNR",
+        "ERSDA",
+        "LAEDA",
+        "SOURCE_SYSTEM",
+        "INGESTED_AT",
+        "RUN_ID"
+      ],
+      "source_connection_alias": "sap_hana_source",
+      "is_active": true,
+      "lookup_key": "SAP:DEFAULT:MARA",
+      "source_instance": "DEFAULT",
+      "parent_lookup_keys": [],
+      "legacy_lookup_id": 1,
+      "merge_tiebreaker_columns": [
+        "INGESTED_AT"
+      ],
+      "columns": [
+        {
+          "name": "MANDT",
+          "type": "STRING"
+        },
+        {
+          "name": "MATNR",
+          "type": "STRING"
+        },
+        {
+          "name": "ERSDA",
+          "type": "DATE"
+        },
+        {
+          "name": "LAEDA",
+          "type": "DATE"
+        }
+      ],
+      "bronze_processing": {
+        "mode": "RUN_ID",
+        "run_id_column": "_IA_COPY_RUN_ID",
+        "pipeline_parameter": "BRONZE_BATCH_ID",
+        "partition_date_column": null,
+        "partition_date_parameter": "BRONZE_INGESTION_DATE",
+        "additional_columns": [
+          {
+            "name": "_IA_COPY_RUN_ID",
+            "value": "@pipeline().parameters.BRONZE_BATCH_ID",
+            "value_type": "Expression"
+          },
+          {
+            "name": "INGESTED_AT",
+            "value": "@utcNow()",
+            "value_type": "Expression"
+          }
+        ],
+        "full_refresh_approved": false,
+        "backfill_pipeline_parameter": "IS_BACKFILL"
+      },
+      "source_sequence_columns": [],
+      "source_sequence_verified": false
+    },
+    {
+      "lookup_id": 2,
+      "source": "SAP",
+      "source_system": "SAP",
+      "source_type": "SAP_HANA_DATABASE",
+      "source_schema": "DEMO",
+      "source_table": "MAKT",
+      "table_type": "Text",
+      "load_type": "DEPENDENT_DELTA",
+      "dependency_type": "DEPENDENT",
+      "dependency_level": 1,
+      "parent_lookup_ids": [
+        1
+      ],
+      "key_column": "MANDT,MATNR,SPRAS",
+      "key_columns": [
+        "MANDT",
+        "MATNR",
+        "SPRAS"
+      ],
+      "delta_column_1": null,
+      "delta_column_2": null,
+      "primary_date_column": null,
+      "update_date_column": null,
+      "master_table_name": "MARA",
+      "master_column": "MANDT,MATNR",
+      "dependent_delta_column": "MANDT,MATNR",
+      "dependencies_json": [
+        {
+          "master_table_name": "MARA",
+          "master_lookup_key": "SAP:DEFAULT:MARA",
+          "master_columns": [],
+          "dependent_columns": [],
+          "scope_mode": "CHANGED_PARENT_KEYS"
+        }
+      ],
+      "scope_mode": "CHANGED_PARENT_KEYS",
+      "sink_table": "MAKT",
+      "bronze_table": "dbo.MAKT_BRONZE",
+      "enrich_table": "dbo.MAKT_ENRICH",
+      "enrich_columns": [
+        "MANDT",
+        "MATNR",
+        "SPRAS",
+        "MAKTX",
+        "SOURCE_SYSTEM",
+        "INGESTED_AT",
+        "RUN_ID"
+      ],
+      "source_connection_alias": "sap_hana_source",
+      "is_active": true,
+      "lookup_key": "SAP:DEFAULT:MAKT",
+      "source_instance": "DEFAULT",
+      "parent_lookup_keys": [
+        "SAP:DEFAULT:MARA"
+      ],
+      "legacy_lookup_id": 2,
+      "merge_tiebreaker_columns": [],
+      "bronze_processing": {
+        "mode": "RUN_ID",
+        "run_id_column": "_IA_COPY_RUN_ID",
+        "pipeline_parameter": "BRONZE_BATCH_ID",
+        "partition_date_column": null,
+        "partition_date_parameter": "BRONZE_INGESTION_DATE",
+        "additional_columns": [
+          {
+            "name": "_IA_COPY_RUN_ID",
+            "value": "@pipeline().parameters.BRONZE_BATCH_ID",
+            "value_type": "Expression"
+          },
+          {
+            "name": "INGESTED_AT",
+            "value": "@utcNow()",
+            "value_type": "Expression"
+          }
+        ],
+        "full_refresh_approved": false,
+        "backfill_pipeline_parameter": "IS_BACKFILL"
+      }
+    },
+    {
+      "lookup_id": 3,
+      "source": "SAP",
+      "source_system": "SAP",
+      "source_type": "SAP_HANA_DATABASE",
+      "source_schema": "DEMO",
+      "source_table": "MARM",
+      "table_type": "Master",
+      "load_type": "DEPENDENT_DELTA",
+      "dependency_type": "DEPENDENT",
+      "dependency_level": 1,
+      "parent_lookup_ids": [
+        1
+      ],
+      "key_column": "MANDT,MATNR,MEINH",
+      "key_columns": [
+        "MANDT",
+        "MATNR",
+        "MEINH"
+      ],
+      "delta_column_1": null,
+      "delta_column_2": null,
+      "primary_date_column": null,
+      "update_date_column": null,
+      "master_table_name": "MARA",
+      "master_column": "MANDT,MATNR",
+      "dependent_delta_column": "MANDT,MATNR",
+      "dependencies_json": [
+        {
+          "master_table_name": "MARA",
+          "master_lookup_key": "SAP:DEFAULT:MARA",
+          "master_columns": [],
+          "dependent_columns": [],
+          "scope_mode": "CHANGED_PARENT_KEYS"
+        }
+      ],
+      "scope_mode": "CHANGED_PARENT_KEYS",
+      "sink_table": "MARM",
+      "bronze_table": "dbo.MARM_BRONZE",
+      "enrich_table": "dbo.MARM_ENRICH",
+      "enrich_columns": [],
+      "source_connection_alias": "sap_hana_source",
+      "is_active": true,
+      "lookup_key": "SAP:DEFAULT:MARM",
+      "source_instance": "DEFAULT",
+      "parent_lookup_keys": [
+        "SAP:DEFAULT:MARA"
+      ],
+      "legacy_lookup_id": 3,
+      "merge_tiebreaker_columns": [],
+      "bronze_processing": {
+        "mode": "RUN_ID",
+        "run_id_column": "_IA_COPY_RUN_ID",
+        "pipeline_parameter": "BRONZE_BATCH_ID",
+        "partition_date_column": null,
+        "partition_date_parameter": "BRONZE_INGESTION_DATE",
+        "additional_columns": [
+          {
+            "name": "_IA_COPY_RUN_ID",
+            "value": "@pipeline().parameters.BRONZE_BATCH_ID",
+            "value_type": "Expression"
+          },
+          {
+            "name": "INGESTED_AT",
+            "value": "@utcNow()",
+            "value_type": "Expression"
+          }
+        ],
+        "full_refresh_approved": false,
+        "backfill_pipeline_parameter": "IS_BACKFILL"
+      }
+    }
+  ]
+}

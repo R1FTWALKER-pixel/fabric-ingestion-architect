@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fabric ingestion_lookup row",
+  "type": "object",
+  "required": [
+    "lookup_key",
+    "lookup_id",
+    "source",
+    "source_table",
+    "table_type",
+    "load_type",
+    "key_column",
+    "dependency_type",
+    "is_active"
+  ],
+  "properties": {
+    "lookup_id": {
+      "type": "integer",
+      "description": "Legacy source-local ID; may repeat across source families."
+    },
+    "source": {
+      "type": "string"
+    },
+    "source_table": {
+      "type": "string"
+    },
+    "table_type": {
+      "type": "string",
+      "description": "Business category such as Master or Transactional; not dependency depth"
+    },
+    "load_type": {
+      "enum": [
+        "FULL",
+        "DELTA",
+        "DEPENDENT_DELTA",
+        "CDC",
+        "SNAPSHOT"
+      ]
+    },
+    "key_column": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Legacy comma-separated key list; may be null for discovery-incomplete source objects."
+    },
+    "key_columns_json": {
+      "type": "string"
+    },
+    "delta_column_1": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "delta_column_2": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "primary_date_column": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "update_date_column": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "master_table_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "master_column": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dependent_delta_column": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dependencies_json": {
+      "type": "string",
+      "description": "JSON array of parent edges; keep in same row for multi-parent/composite relationships."
+    },
+    "dependency_type": {
+      "enum": [
+        "INDEPENDENT",
+        "DEPENDENT",
+        "SUBDEPENDENT",
+        "NEEDS_CONFIRMATION"
+      ]
+    },
+    "dependency_level": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "source_connection_alias": {
+      "type": "string"
+    },
+    "source_connection_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sink_table": {
+      "type": "string"
+    },
+    "raw_last_refresh_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "raw_execution_flag": {
+      "type": "integer"
+    },
+    "is_active": {
+      "type": "boolean"
+    },
+    "enrich_execution_flag": {
+      "type": "integer"
+    },
+    "enrich_last_refresh_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "enrich_columns_json": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "delta_column_1_role": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "delta_column_2_role": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "delta_tracking_mode": {
+      "enum": [
+        "CREATE_OR_CHANGE",
+        "SEPARATE_WATERMARKS",
+        "COMPOSITE_CURSOR",
+        "BUSINESS_DATE_FILTER",
+        "PARENT_KEY_SCOPE",
+        "CDC",
+        "FULL_SNAPSHOT",
+        "NEEDS_CONFIRMATION",
+        null
+      ]
+    },
+    "delta_watermark_json": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Persist separate cursors/values when two source fields are independently tracked."
+    },
+    "delta_column_role_suggestions": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lookup_key": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Globally unique SOURCE:INSTANCE:TABLE identity; use for references."
+    },
+    "source_instance": {
+      "type": "string"
+    },
+    "watermark_strategy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "watermark_value": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lookback_minutes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "source_connector_route": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_schema": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

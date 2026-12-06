@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fabric Ingestion Architect Project Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "fabric",
+    "connections",
+    "tables"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "name",
+        "environment"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "environment": {
+          "enum": [
+            "DEV",
+            "TEST",
+            "PROD"
+          ]
+        }
+      }
+    },
+    "fabric": {
+      "type": "object",
+      "required": [
+        "workspace",
+        "bronze_lakehouse",
+        "enrich_lakehouse",
+        "control_lakehouse"
+      ],
+      "properties": {
+        "workspace": {
+          "type": "string"
+        },
+        "workspace_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bronze_lakehouse": {
+          "type": "string"
+        },
+        "enrich_lakehouse": {
+          "type": "string"
+        },
+        "control_lakehouse": {
+          "type": "string"
+        },
+        "schema_enabled": {
+          "type": "boolean"
+        },
+        "bronze_mode": {
+          "enum": [
+            "LAKEHOUSE_TABLES",
+            "FILES"
+          ]
+        }
+      }
+    },
+    "connections": {
+      "type": "object"
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "lookup_key",
+          "lookup_id",
+          "source",
+          "source_table",
+          "table_type",
+          "load_type",
+          "dependency_type",
+          "key_columns",
+          "source_connection_alias"
+        ],
+        "properties": {
+          "lookup_id": {
+            "type": "integer",
+            "description": "Legacy numeric ID from source lookup; may be reused across source families."
+          },
+          "source": {
+            "type": "string"
+          },
+          "source_table": {
+            "type": "string"
+          },
+          "table_type": {
+            "type": "string"
+          },
+          "load_type": {
+            "enum": [
+              "FULL",
+              "DELTA",
+              "DEPENDENT_DELTA",
+              "CDC",
+              "SNAPSHOT"
+            ]
+          },
+          "dependency_type": {
+            "enum": [
+              "INDEPENDENT",
+              "DEPENDENT",
+              "SUBDEPENDENT",
+              "NEEDS_CONFIRMATION"
+            ]
+          },
+          "dependency_level": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "key_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "parent_lookup_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "dependencies_json": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "master_lookup_key": {
+                  "type": "string"
+                },
+                "master_table_name": {
+                  "type": "string"
+                },
+                "master_columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                },
+                "dependent_columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                },
+                "scope_mode": {
+                  "enum": [
+                    "CHANGED_PARENT_KEYS",
+                    "ALL_CHILD_ROWS",
+                    "FULL_CHILD_LOAD"
+                  ]
+                },
+                "scope_status": {
+                  "type": "string"
+                },
+                "master_lookup_id": {
+                  "type": "integer"
+                },
+                "parent_source": {
+                  "type": "string"
+                },
+                "parent_source_instance": {
+                  "type": "string"
+                },
+                "parent_table": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "delta_column_1": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "delta_column_2": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "primary_date_column": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "update_date_column": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "lookup_key": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Globally unique SOURCE:INSTANCE:TABLE key; use for all joins and logs."
+          },
+          "source_instance": {
+            "type": "string"
+          },
+          "parent_lookup_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_type": {
+            "type": "string",
+            "description": "Actual connector/data access route. ROUTE_TO_BE_CONFIRMED is not deployable."
+          },
+          "source_connector_route": {
+            "type": "string"
+          },
+          "source_schema": {
+            "type": "string"
+          },
+          "source_connection_alias": {
+            "type": "string"
+          },
+          "bronze_table": {
+            "type": "string"
+          },
+          "enrich_table": {
+            "type": "string"
+          },
+          "raw_last_refresh_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "raw_execution_flag": {
+            "type": "integer"
+          },
+          "enrich_execution_flag": {
+            "type": "integer"
+          },
+          "enrich_last_refresh_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "review_warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "catalog_suggestions": {
+            "type": "object"
+          },
+          "suggested_defaults": {
+            "type": "object"
+          },
+          "quarantine_table": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional approved Enrich-Lakehouse quarantine target for invalid rows."
+          },
+          "merge_tiebreaker_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Approved source sequence or ingestion timestamp fields retained in Enrich for deterministic version ordering."
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

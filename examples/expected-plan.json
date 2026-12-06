@@ -1,0 +1,26 @@
+{
+  "plan_type": "FabricIngestionPlan",
+  "status": "DRAFT_NOT_DEPLOYED",
+  "mandatory_control_tables": [
+    "dbo.ingestion_lookup (includes dependency fields)",
+    "dbo.ingestion_log (append-only)"
+  ],
+  "pipeline_hierarchy": {
+    "main": "PL_INGEST_MAIN",
+    "children": [
+      "PL_INGEST_INDEPENDENT",
+      "PL_INGEST_DEPENDENT",
+      "PL_INGEST_SUBDEPENDENT"
+    ]
+  },
+  "tables_by_dependency_level": {
+    "0": [
+      "MARA"
+    ],
+    "1": [
+      "MAKT",
+      "MARM"
+    ]
+  },
+  "note": "Logical blueprint only; not a deployable Fabric item definition."
+}
